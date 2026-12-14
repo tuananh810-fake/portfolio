@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tuan Anh — Python Automation, AI Bots & Web Systems</title>
-  <meta name="description" content="Independent software developer building Python automation pipelines, Telegram/Discord AI bots, and fast studio-grade web applications." />
+  <title>Tuan Anh — Digital IC Design, RTL Verification & AI Automation</title>
+  <meta name="description" content="Digital IC design & verification engineer (Verilog, SystemVerilog, VHDL, FPGA) building Python automation tools, AI bots, and fast studio-grade web apps." />
   <link rel="icon" type="image/png" href="assets/avatar.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -915,7 +915,7 @@
       <a class="brand" href="#">
         <img class="brand-avatar" src="assets/avatar.png" alt="Tuan Anh avatar" />
         <span>Tuan Anh</span>
-        <span class="brand-sub">Automation & AI Dev</span>
+        <span class="brand-sub">IC Verification & AI Dev</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#work">Work</a>
@@ -943,9 +943,9 @@
             </div>
           </div>
 
-          <h1>I build automation systems, AI bots, and fast web products.</h1>
+          <h1>Digital IC verification meets Python automation and AI systems.</h1>
           <p class="hero-lead">
-            Independent developer turning repetitive manual workflows into clean Python tools, Gemini/OpenAI-powered bots, and crisp web apps — delivered with tests and zero bloat.
+            Hardware & software engineer specializing in RTL design and digital verification (Verilog, SystemVerilog, VHDL, FPGA) alongside Python automation pipelines, AI bots, and clean web interfaces.
           </p>
 
           <div class="hero-actions">
@@ -973,7 +973,8 @@
           <div class="stage-header">
             <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="stage-tabs" role="tablist" aria-label="Switch live system">
-              <button class="stage-tab" role="tab" aria-selected="true" data-demo="minion">MinionGuard</button>
+              <button class="stage-tab" role="tab" aria-selected="true" data-demo="rtl">RTL Verify</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-demo="minion">MinionGuard</button>
               <button class="stage-tab" role="tab" aria-selected="false" data-demo="solcheck">SolCheck VN</button>
               <button class="stage-tab" role="tab" aria-selected="false" data-demo="radar">BountyHunter</button>
             </div>
@@ -982,23 +983,23 @@
           <div class="stage-body">
             <div>
               <div class="stage-head-row">
-                <div class="stage-title" id="stageTitle">MinionGuard Security Gate</div>
-                <span class="stage-badge" id="stageBadge">Python + Gemini API</span>
+                <div class="stage-title" id="stageTitle">Digital RTL &amp; Testbench Suite</div>
+                <span class="stage-badge" id="stageBadge">SystemVerilog + Python</span>
               </div>
               <p class="stage-desc" id="stageDesc" style="margin-top: 8px;">
-                Pre-merge code gatekeeper that detects leaked API keys and unpinned packages before code hits production, combining static scans with LLM tool-calling review.
+                Synthesizable FSM/Datapath RTL modules verified with self-checking testbenches, Python golden reference models, waveform audits, and CDC/reset checks.
               </p>
             </div>
 
             <div class="stage-terminal" id="stageTerminal" aria-live="polite">
-              <span class="t-dim">$ python minion_guard.py --repo ./sample_app</span><br />
-              <span class="t-warn">[BLOCK] Risk 95/100 — Hardcoded secret in config.py:12</span><br />
-              <span class="t-dim">$ python minion_guard.py --repo ./patched_app</span><br />
-              <span class="t-ok">[PASS] Risk 0/100 — Verified in 8.65s (gemini-3.5-flash-lite)</span>
+              <span class="t-dim">$ sim_runner --top fsm_controller_tb --model golden.py</span><br />
+              <span class="t-blue">[RTL] Lint clean (0 latches, 0 CDC warnings)</span><br />
+              <span>[TB] 1,024 / 1,024 directed + randomized vectors matched</span><br />
+              <span class="t-ok">[PASS] Functional coverage 100% — Waveforms exported</span>
             </div>
 
             <div class="stage-footer">
-              <a class="stage-link" id="stageLink" href="https://tuananh810-fake.github.io/minion-guard/" target="_blank" rel="noreferrer">Open live demo</a>
+              <a class="stage-link" id="stageLink" href="#services">View RTL &amp; FPGA services</a>
               <button class="stage-run" id="stageRun" type="button">Replay live log</button>
             </div>
           </div>
@@ -1134,28 +1135,28 @@
 
         <div class="cap-grid">
           <div class="cap-card reveal">
+            <div class="cap-icon">IC</div>
+            <h3>Digital IC &amp; RTL Verification</h3>
+            <p>Synthesizable FSM/Datapath RTL, self-checking testbenches, timing/CDC review, and Python golden models.</p>
+            <div class="cap-tags">Verilog · SystemVerilog · VHDL · Vivado</div>
+          </div>
+          <div class="cap-card reveal">
             <div class="cap-icon">PY</div>
-            <h3>Python & Automation</h3>
-            <p>Scheduled scripts, CSV/Excel/JSON pipelines, web/API data collectors, and clean CLI utilities.</p>
-            <div class="cap-tags">Python 3 · asyncio · cron · systemd</div>
+            <h3>Python &amp; Automation</h3>
+            <p>Verification scripts, scheduled pipelines, CSV/JSON tooling, and clean zero-bloat CLI utilities.</p>
+            <div class="cap-tags">Python 3 · pytest · cron · systemd</div>
           </div>
           <div class="cap-card reveal">
             <div class="cap-icon">AI</div>
-            <h3>AI Bots & LLM APIs</h3>
+            <h3>AI Bots &amp; LLM APIs</h3>
             <p>Telegram and Discord bots, structured JSON extraction, Gemini/OpenAI workflows, and quota rotation.</p>
             <div class="cap-tags">Gemini API · OpenAI · Tool Calling</div>
           </div>
           <div class="cap-card reveal">
-            <div class="cap-icon">W3</div>
-            <h3>Web3 & RPC Tooling</h3>
-            <p>Read-only wallet inspectors, transaction monitors, Solana JSON-RPC, and Stellar Horizon integrations.</p>
-            <div class="cap-tags">Solana RPC · Stellar SDK · Webhooks</div>
-          </div>
-          <div class="cap-card reveal">
             <div class="cap-icon">UI</div>
-            <h3>Fast Editorial Web</h3>
-            <p>Responsive landing pages, interactive dashboards, and zero-bloat deployments on GitHub Pages or Vercel.</p>
-            <div class="cap-tags">HTML5 · Modern CSS · Vanilla JS</div>
+            <h3>Web &amp; On-Chain Tools</h3>
+            <p>Responsive editorial landing pages, interactive dashboards, and browser-native Solana/Stellar RPC apps.</p>
+            <div class="cap-tags">HTML5 · Modern CSS · Vanilla JS · RPC</div>
           </div>
         </div>
       </div>
@@ -1205,8 +1206,9 @@
         </div>
 
         <div class="service-tabs" role="tablist" aria-label="Service categories">
-          <button class="service-tab" role="tab" aria-selected="true" data-service="automation">Python Automation & Bots</button>
-          <button class="service-tab" role="tab" aria-selected="false" data-service="web">Editorial Web & UI</button>
+          <button class="service-tab" role="tab" aria-selected="true" data-service="rtl">Digital IC &amp; RTL Verification</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-service="automation">Python Automation &amp; Bots</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-service="web">Editorial Web &amp; UI</button>
         </div>
 
         <div class="tier-grid" id="tierGrid"></div>
@@ -1252,7 +1254,7 @@
             <img src="assets/avatar.png" alt="Tuan Anh avatar" />
             <div>
               <strong style="display:block; font-size:16px;">Tuan Anh</strong>
-              <span style="font-size:13.5px; color:#94a3b8;">Python Automation, AI Bots & Web Developer</span>
+              <span style="font-size:13.5px; color:#94a3b8;">Digital IC Verification, Python Automation &amp; Web Engineer</span>
             </div>
           </div>
           <h2>Ready to ship your next tool or page?</h2>
@@ -1266,9 +1268,9 @@
         <div class="brief-box">
           <h3>Quick project brief builder</h3>
           <div class="chip-group" id="scopeChips">
-            <button type="button" class="scope-chip active" data-val="Python automation script">Python script</button>
+            <button type="button" class="scope-chip active" data-val="Verilog / SystemVerilog / VHDL RTL design or testbench">RTL / FPGA</button>
+            <button type="button" class="scope-chip" data-val="Python automation script">Python script</button>
             <button type="button" class="scope-chip" data-val="Telegram / Discord AI bot">AI Bot</button>
-            <button type="button" class="scope-chip" data-val="Gemini / OpenAI API integration">API Integration</button>
             <button type="button" class="scope-chip" data-val="Editorial landing page / UI polish">Web / UI</button>
           </div>
           <div class="brief-preview" id="briefPreview"></div>
@@ -1308,6 +1310,19 @@
 
     // Interactive Hero Blueprint Stage
     const DEMOS = {
+      rtl: {
+        title: "Digital RTL & Testbench Suite",
+        badge: "SystemVerilog + Python",
+        desc: "Synthesizable FSM/Datapath RTL modules verified with self-checking testbenches, Python golden reference models, waveform audits, and CDC/reset checks.",
+        link: "#services",
+        linkText: "View RTL & FPGA services",
+        lines: [
+          '<span class="t-dim">$ sim_runner --top fsm_controller_tb --model golden.py</span>',
+          '<span class="t-blue">[RTL] Lint clean (0 latches, 0 CDC warnings)</span>',
+          '[TB] 1,024 / 1,024 directed + randomized vectors matched',
+          '<span class="t-ok">[PASS] Functional coverage 100% — Waveforms exported</span>'
+        ]
+      },
       minion: {
         title: "MinionGuard Security Gate",
         badge: "Python + Gemini API",
@@ -1349,7 +1364,7 @@
       }
     };
 
-    let activeDemo = "minion";
+    let activeDemo = "rtl";
     const stageTitle = document.getElementById("stageTitle");
     const stageBadge = document.getElementById("stageBadge");
     const stageDesc = document.getElementById("stageDesc");
@@ -1391,6 +1406,42 @@
 
     // Services Pricing Switcher
     const SERVICES = {
+      rtl: [
+        {
+          name: "RTL Module or Fix",
+          price: "$40",
+          turn: "2-day delivery",
+          featured: false,
+          items: [
+            "Synthesizable Verilog, SystemVerilog, or VHDL module",
+            "Directed testbench + simulation waveform screenshots",
+            "Clean lint check (no unintended latches or reset bugs)"
+          ]
+        },
+        {
+          name: "IP Block + Verification",
+          price: "$95",
+          turn: "4-day delivery",
+          featured: true,
+          badge: "High demand",
+          items: [
+            "Complete FSM/FSMD datapath + controller RTL design",
+            "Self-checking testbench + Python golden model check",
+            "Vivado / Quartus synthesis report & timing guidance"
+          ]
+        },
+        {
+          name: "FPGA Audit & Review",
+          price: "$180",
+          turn: "5-day delivery",
+          featured: false,
+          items: [
+            "Deep RTL review: clocking, CDC, resets & constraints",
+            "Comprehensive verification plan & regression suite",
+            "Detailed engineering report with exact patch diffs"
+          ]
+        }
+      ],
       automation: [
         {
           name: "Quick Script or Fix",
@@ -1487,10 +1538,10 @@
         renderServices(btn.dataset.service);
       });
     });
-    renderServices("automation");
+    renderServices("rtl");
 
     // Interactive Brief Builder
-    let selectedScope = "Python automation script";
+    let selectedScope = "Verilog / SystemVerilog / VHDL RTL design or testbench";
     const briefPreview = document.getElementById("briefPreview");
     function updateBrief() {
       briefPreview.textContent =
