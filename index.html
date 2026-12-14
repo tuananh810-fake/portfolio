@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuan Anh — Python Automation, AI Systems & Web Developer</title>
+  <meta name="description" content="Independent software developer building Python automation tools, Telegram/Discord AI bots, and fast editorial web interfaces." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='16'%3ETA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f6f9;
+      --surface-strong: #eaeff5;
+      --ink: #0a0f1c;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --cobalt: #1d4ed8;
+      --cobalt-dark: #1e40af;
+      --cobalt-soft: #eff6ff;
+      --green-bg: #ecfdf5;
+      --green-ink: #047857;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: "Bricolage Grotesque", sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--cobalt);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--cobalt-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: var(--surface); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(640px 360px at 82% 18%, rgba(29, 78, 216, 0.07), transparent 70%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 700;
+      margin-bottom: 22px;
+      max-width: 15ch;
+    }
+    .hero-lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 48ch;
+      margin: 0 0 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      max-width: 500px;
+    }
+    .proof-item strong {
+      display: block;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .proof-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Interactive Blueprint Stage (The signature creative centerpiece) */
+    .stage {
+      background: var(--ink);
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 60px -24px rgba(10, 15, 28, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .stage-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .stage-tab {
+      background: transparent;
+      border: 0;
+      color: #94a3b8;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .stage-tab[aria-selected="true"] {
+      background: var(--cobalt);
+      color: #fff;
+    }
+    .stage-status {
+      font-size: 12.5px;
+      color: #93c5fd;
+      font-weight: 500;
+    }
+    .stage-screen {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stage-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .stage-pill {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(29, 78, 216, 0.24);
+      color: #bfdbfe;
+      font-weight: 600;
+    }
+    .stage-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+    .stage-log {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .log-ok { color: #34d399; }
+    .log-warn { color: #fbbf24; }
+    .log-dim { color: #64748b; }
+    .stage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+    .stage-link {
+      color: #93c5fd;
+      font-weight: 600;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.4);
+      padding-bottom: 2px;
+    }
+    .stage-link:hover { color: #fff; border-color: #fff; }
+    .stage-run {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stage-run:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Sections */
+    section.band { padding: 84px 0; }
+    section.band-tinted { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 48ch;
+      font-size: 16px;
+    }
+
+    /* Featured Work (Asymmetric Editorial Layout) */
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .feature-row h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .feature-row p {
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 54ch;
+    }
+    .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .text-link {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--cobalt);
+      border-bottom: 1.5px solid rgba(29, 78, 216, 0.3);
+      padding-bottom: 2px;
+    }
+    .text-link:hover { border-color: var(--cobalt); }
+
+    /* Benchmark Chart inside MinionGuard feature */
+    .bench-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .bench-box h4 {
+      font-size: 15px;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .bench-item { margin-bottom: 14px; }
+    .bench-item:last-child { margin-bottom: 0; }
+    .bench-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .bench-label strong { color: var(--ink); font-weight: 600; }
+    .bench-track {
+      height: 10px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bench-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--cobalt);
+    }
+    .bench-fill.muted { background: #cbd5e1; }
+
+    .work-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    .work-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .work-panel h3 { font-size: 24px; margin-bottom: 10px; }
+    .work-panel p { margin: 0; color: var(--muted); }
+    .metric-strip {
+      display: flex;
+      gap: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .metric-strip div strong {
+      display: block;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .metric-strip div span { font-size: 13px; color: var(--muted); }
+
+    /* Services & Transparent Pricing */
+    .service-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .service-tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .service-tab[aria-selected="true"] {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .tier {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tier.featured {
+      border-color: var(--cobalt);
+      box-shadow: 0 14px 36px -22px rgba(29, 78, 216, 0.35);
+    }
+    .tier-price {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+    }
+    .tier-turnaround {
+      font-size: 13.5px;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+    .tier ul {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .tier li::before {
+      content: "✓";
+      color: var(--cobalt);
+      font-weight: 700;
+      margin-right: 9px;
+    }
+
+    /* Footer / Contact */
+    footer.contact-band {
+      background: var(--ink);
+      color: #fff;
+      padding: 76px 0 48px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .contact-grid h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      margin-bottom: 14px;
+    }
+    .contact-grid p {
+      color: #cbd5e1;
+      margin: 0;
+      max-width: 48ch;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    .btn-light {
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .foot-bar {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a:hover { color: #fff; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .feature-row, .work-split, .tier-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-actions { justify-content: flex-start; }
+      .nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">TA</span>
+        <span>Tuan Anh</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Selected work</a>
+        <a href="#services">Services & pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Available for projects (UTC+7, Vietnam)
+          </div>
+          <h1>Software that automates the boring parts and ships on time.</h1>
+          <p class="hero-lead">
+            I am Tuan Anh, an independent developer building Python automation pipelines, Telegram and Discord AI bots, and fast, readable web interfaces backed by real benchmarks.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">View live work</a>
+            <a class="btn btn-outline" href="https://github.com/tuananh810-fake" target="_blank" rel="noreferrer">GitHub profile</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item">
+              <strong>24–48h</strong>
+              <span>Typical script delivery</span>
+            </div>
+            <div class="proof-item">
+              <strong>100%</strong>
+              <span>Clean source + docs</span>
+            </div>
+            <div class="proof-item">
+              <strong>0 bloat</strong>
+              <span>Verified with live tests</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" aria-label="Interactive project preview">
+          <div class="stage-top">
+            <div class="stage-tabs" role="tablist" aria-label="Live build previews">
+              <button class="stage-tab" role="tab" aria-selected="true" data-demo="minion">MinionGuard</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-demo="solcheck">SolCheck VN</button>
+              <button class="stage-tab" role="tab" aria-selected="false" data-demo="radar">BountyHunter</button>
+            </div>
+            <span class="stage-status" id="stageStatus">Live production build</span>
+          </div>
+
+          <div class="stage-screen">
+            <div>
+              <div class="stage-meta">
+                <div class="stage-title" id="stageTitle">MinionGuard Security Gate</div>
+                <span class="stage-pill" id="stagePill">Python + Gemini API</span>
+              </div>
+              <p class="stage-desc" id="stageDesc">
+                Automated pre-merge gatekeeper that catches leaked API keys and unpinned dependencies before code reaches main, combining static checks with LLM review.
+              </p>
+            </div>
+
+            <div class="stage-log" id="stageLog" aria-live="polite">
+              <span class="log-dim">$ python minion_guard.py --repo ./sample_app</span><br />
+              <span class="log-warn">[BLOCK] Risk 95/100 — Hardcoded API key in config.py:12</span><br />
+              <span class="log-dim">$ python minion_guard.py --repo ./patched_app</span><br />
+              <span class="log-ok">[PASS] Risk 0/100 — Verified in 8.65s (gemini-3.5-flash-lite)</span>
+            </div>
+
+            <div class="stage-foot">
+              <a class="stage-link" id="stageLink" href="https://tuananh810-fake.github.io/minion-guard/" target="_blank" rel="noreferrer">Open live demo</a>
+              <button class="stage-run" id="stageRun" type="button">Simulate run</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Selected work</h2>
+          </div>
+          <p>Real tools deployed in production with public repositories, measured latency, and verifiable outputs.</p>
+        </div>
+
+        <article class="feature-row">
+          <div>
+            <div class="tag-row">
+              <span class="tag">Python CLI</span>
+              <span class="tag">Gemini Tool-Calling</span>
+              <span class="tag">Security Automation</span>
+            </div>
+            <h3>MinionGuard — Automated AI Code Gatekeeper</h3>
+            <p>
+              Built for teams who want deterministic CI/CD security checks without flaky LLM outputs. Combines static secret and dependency scanners with an agentic review loop, plus a deterministic fallback if the model times out.
+            </p>
+            <div class="link-group">
+              <a class="text-link" href="https://tuananh810-fake.github.io/minion-guard/" target="_blank" rel="noreferrer">Live demo & video</a>
+              <a class="text-link" href="https://github.com/tuananh810-fake/minion-guard" target="_blank" rel="noreferrer">Source code</a>
+            </div>
+          </div>
+
+          <div class="bench-box">
+            <h4>Measured tool-calling latency (real test run)</h4>
+            <div class="bench-item">
+              <div class="bench-label">
+                <strong>gemini-3.5-flash-lite (PASS)</strong>
+                <span>8.65s</span>
+              </div>
+              <div class="bench-track"><div class="bench-fill" style="width: 24%"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-label">
+                <strong>gemma-4-26b-a4b-it (Stall)</strong>
+                <span>25.0s timeout</span>
+              </div>
+              <div class="bench-track"><div class="bench-fill muted" style="width: 63%"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-label">
+                <strong>gemini-3.6-flash (Thinking)</strong>
+                <span>40.0s timeout</span>
+              </div>
+              <div class="bench-track"><div class="bench-fill muted" style="width: 100%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="work-split">
+          <article class="work-panel">
+            <div>
+              <div class="tag-row">
+                <span class="tag">Vanilla JS</span>
+                <span class="tag">Solana Mainnet RPC</span>
+                <span class="tag">Editorial UI</span>
+              </div>
+              <h3>SolCheck VN — Live Wallet Exposure Inspector</h3>
+              <p>
+                A zero-dependency web tool that connects directly to Solana Mainnet RPC to inspect wallet balances, recent on-chain activity, and public privacy exposure with sub-second response times and zero console errors.
+              </p>
+            </div>
+            <div>
+              <div class="metric-strip">
+                <div><strong>576 ms</strong><span>Live Mainnet RPC</span></div>
+                <div><strong>0 errors</strong><span>Browser QA verified</span></div>
+              </div>
+              <div class="link-group" style="margin-top: 18px;">
+                <a class="text-link" href="https://tuananh810-fake.github.io/solana-winter-demo/" target="_blank" rel="noreferrer">Open live app</a>
+                <a class="text-link" href="https://github.com/tuananh810-fake/solana-winter-demo" target="_blank" rel="noreferrer">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-panel">
+            <div>
+              <div class="tag-row">
+                <span class="tag">Python Stdlib</span>
+                <span class="tag">GitHub API</span>
+                <span class="tag">24/7 Scheduler</span>
+              </div>
+              <h3>BountyHunter — Automated Issue Radar</h3>
+              <p>
+                A lightweight daemon that rotates across multiple Gemini API keys and GitHub search sources to filter, deduplicate, and score open-source engineering tasks into Markdown and HTML dashboards with Discord alerts.
+              </p>
+            </div>
+            <div>
+              <div class="metric-strip">
+                <div><strong>0 deps</strong><span>Pure Python stdlib</span></div>
+                <div><strong>5 keys</strong><span>Auto quota rotation</span></div>
+              </div>
+              <div class="link-group" style="margin-top: 18px;">
+                <a class="text-link" href="#services">Request a custom pipeline</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-tinted" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services & clear pricing</h2>
+          </div>
+          <p>Scoped, fixed-price deliverables with clean source code, environment templates, and step-by-step setup guides.</p>
+        </div>
+
+        <div class="service-tabs" role="tablist" aria-label="Service categories">
+          <button class="service-tab" role="tab" aria-selected="true" data-service="automation">Python Automation & Bots</button>
+          <button class="service-tab" role="tab" aria-selected="false" data-service="web">Clean Editorial Web UI</button>
+        </div>
+
+        <div class="tier-grid" id="tierGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-band" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h2>Have a script, bot, or web page you want shipped cleanly?</h2>
+          <p>Send your requirements in plain text. I will reply with a clear technical plan, fixed price, and exact turnaround before we start.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-light" href="https://www.fiverr.com/anhtun231" target="_blank" rel="noreferrer">Hire on Fiverr</a>
+          <button class="btn btn-ghost" id="copyBriefBtn" type="button">Copy project brief template</button>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>© 2026 Tuan Anh — Built with clean HTML, CSS & JS.</span>
+        <div class="foot-links">
+          <a href="https://github.com/tuananh810-fake" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.fiverr.com/anhtun231" target="_blank" rel="noreferrer">Fiverr</a>
+          <a href="https://x.com/CuNinlgg8" target="_blank" rel="noreferrer">X / Twitter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEMOS = {
+      minion: {
+        status: "Live production build",
+        title: "MinionGuard Security Gate",
+        pill: "Python + Gemini API",
+        desc: "Automated pre-merge gatekeeper that catches leaked API keys and unpinned dependencies before code reaches main, combining static checks with LLM review.",
+        link: "https://tuananh810-fake.github.io/minion-guard/",
+        linkText: "Open live demo",
+        log: [
+          '<span class="log-dim">$ python minion_guard.py --repo ./sample_app</span>',
+          '<span class="log-warn">[BLOCK] Risk 95/100 — Hardcoded API key in config.py:12</span>',
+          '<span class="log-dim">$ python minion_guard.py --repo ./patched_app</span>',
+          '<span class="log-ok">[PASS] Risk 0/100 — Verified in 8.65s (gemini-3.5-flash-lite)</span>'
+        ]
+      },
+      solcheck: {
+        status: "Mainnet RPC connected",
+        title: "SolCheck VN Wallet Inspector",
+        pill: "Solana RPC + Zero Deps",
+        desc: "Queries Solana Mainnet directly from the browser to audit wallet balance, public transaction trail, and privacy exposure with zero backend servers.",
+        link: "https://tuananh810-fake.github.io/solana-winter-demo/",
+        linkText: "Open live app",
+        log: [
+          '<span class="log-dim">POST https://solana-rpc.publicnode.com -> 200 OK (576 ms)</span>',
+          'Wallet: 86xCnPe...2MMY | Balance: 1725.998 SOL',
+          '<span class="log-warn">Exposure: Public history visible (5 recent txs linked)</span>',
+          '<span class="log-ok">Audit complete — 0 console errors</span>'
+        ]
+      },
+      radar: {
+        status: "Scheduled 24/7 daemon",
+        title: "BountyHunter Issue Radar",
+        pill: "GitHub API + 5x Key Rotation",
+        desc: "Continuously rotates across GitHub search queries and Gemini API keys to filter noise, enforce freshness windows, and export clean HTML/Markdown reports.",
+        link: "#services",
+        linkText: "Order a custom bot",
+        log: [
+          '<span class="log-dim">[Init] Loaded 5 Gemini API keys | GitHub auth: YES</span>',
+          '[Filter] Freshness window: last 21 days | Dedup: active',
+          '[Gemini] Scored batch cleanly using key #1 (0 rate limits)',
+          '<span class="log-ok">[Done] Exported dashboard.html & Discord alert</span>'
+        ]
+      }
+    };
+
+    const SERVICES = {
+      automation: [
+        {
+          name: "Quick Script or Fix",
+          price: "$25",
+          turnaround: "1-day delivery",
+          featured: false,
+          items: [
+            "1 clean Python automation script or bug fix",
+            "CSV, Excel, JSON, or file workflow handling",
+            "Clear README and local run instructions"
+          ]
+        },
+        {
+          name: "AI Bot or API Tool",
+          price: "$60",
+          turnaround: "2-day delivery",
+          featured: true,
+          items: [
+            "Telegram or Discord bot with AI commands",
+            "Gemini or OpenAI API + Google Sheets / REST",
+            "Secure .env config and error handling"
+          ]
+        },
+        {
+          name: "Full Automation Pipeline",
+          price: "$120",
+          turnaround: "4-day delivery",
+          featured: false,
+          items: [
+            "Multi-step scheduled pipeline with retries",
+            "Webhook alerts, logging & HTML/MD reports",
+            "Windows, Mac, or Linux VPS systemd guide"
+          ]
+        }
+      ],
+      web: [
+        {
+          name: "UI Polish or Section",
+          price: "$35",
+          turnaround: "1-day delivery",
+          featured: false,
+          items: [
+            "Redesign 1 key section to clean editorial UI",
+            "Mobile responsive fix & accessibility pass",
+            "Zero console errors and fast load time"
+          ]
+        },
+        {
+          name: "Full Landing Page",
+          price: "$75",
+          turnaround: "2-day delivery",
+          featured: true,
+          items: [
+            "Complete custom responsive landing page",
+            "Distinctive typography and interactive widgets",
+            "Deployed free to GitHub Pages or Vercel"
+          ]
+        },
+        {
+          name: "Interactive Web App",
+          price: "$140",
+          turnaround: "4-day delivery",
+          featured: false,
+          items: [
+            "Multi-section site + live API/RPC integration",
+            "Interactive calculators, tabs, or live feeds",
+            "Full source handover & deployment setup"
+          ]
+        }
+      ]
+    };
+
+    let activeDemo = "minion";
+    const stageStatus = document.getElementById("stageStatus");
+    const stageTitle = document.getElementById("stageTitle");
+    const stagePill = document.getElementById("stagePill");
+    const stageDesc = document.getElementById("stageDesc");
+    const stageLog = document.getElementById("stageLog");
+    const stageLink = document.getElementById("stageLink");
+
+    function renderDemo(key, animate = false) {
+      activeDemo = key;
+      const d = DEMOS[key];
+      stageStatus.textContent = d.status;
+      stageTitle.textContent = d.title;
+      stagePill.textContent = d.pill;
+      stageDesc.textContent = d.desc;
+      stageLink.href = d.link;
+      stageLink.textContent = d.linkText;
+      if (d.link.startsWith("#")) {
+        stageLink.removeAttribute("target");
+      } else {
+        stageLink.setAttribute("target", "_blank");
+      }
+      if (!animate) {
+        stageLog.innerHTML = d.log.join("<br />");
+        return;
+      }
+      stageLog.innerHTML = '<span class="log-dim">Running check...</span>';
+      d.log.forEach((line, idx) => {
+        setTimeout(() => {
+          if (activeDemo !== key) return;
+          stageLog.innerHTML = d.log.slice(0, idx + 1).join("<br />");
+        }, 220 * (idx + 1));
+      });
+    }
+
+    document.querySelectorAll(".stage-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".stage-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        renderDemo(btn.dataset.demo, true);
+      });
+    });
+
+    document.getElementById("stageRun").addEventListener("click", () => renderDemo(activeDemo, true));
+
+    const tierGrid = document.getElementById("tierGrid");
+    function renderServices(cat) {
+      tierGrid.innerHTML = SERVICES[cat].map((t) => `
+        <div class="tier ${t.featured ? "featured" : ""}">
+          <div>
+            <h3>${t.name}</h3>
+            <div class="tier-price">${t.price}</div>
+            <div class="tier-turnaround">${t.turnaround}</div>
+            <ul>${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <a class="btn ${t.featured ? "btn-primary" : "btn-outline"}" href="https://www.fiverr.com/anhtun231" target="_blank" rel="noreferrer">Request this scope</a>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".service-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".service-tab").forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        renderServices(btn.dataset.service);
+      });
+    });
+
+    renderServices("automation");
+
+    const copyBtn = document.getElementById("copyBriefBtn");
+    copyBtn.addEventListener("click", async () => {
+      const brief = "Hi Tuan Anh, I need help with:\n- Goal:\n- Where it will run (Windows / Mac / Linux VPS / Web):\n- Target timeline & budget:";
+      try {
+        await navigator.clipboard.writeText(brief);
+        copyBtn.textContent = "Brief template copied";
+        setTimeout(() => { copyBtn.textContent = "Copy project brief template"; }, 2200);
+      } catch {
+        copyBtn.textContent = "Copy failed — message on Fiverr";
+      }
+    });
+  </script>
+</body>
+</html>
