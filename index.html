@@ -646,15 +646,15 @@
           <div class="dossier-rows">
             <div class="dossier-row">
               <span>Hardware</span>
-              <strong>Verilog, SystemVerilog, VHDL, Vivado</strong>
+              <strong>VHDL, Verilog, SystemVerilog, Spartan-7</strong>
             </div>
             <div class="dossier-row">
-              <span>Software</span>
-              <strong>Python 3, TypeScript, REST / RPC</strong>
+              <span>Verification</span>
+              <strong>GHDL Bit-Exact TB, Python Golden Models</strong>
             </div>
             <div class="dossier-row">
-              <span>AI Systems</span>
-              <strong>Gemini API, Tool-Calling, Evals</strong>
+              <span>Software &amp; AI</span>
+              <strong>Python, PyTorch QAT, Gemini API, Web</strong>
             </div>
             <div class="dossier-row">
               <span>Location</span>
@@ -723,52 +723,85 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Selected Open-Source Systems</h2>
+            <h2>Selected Engineering Systems</h2>
           </div>
-          <p>Publicly verifiable software and AI tools built with measured benchmarks, automated tests, and live deployments.</p>
+          <p>Publicly verifiable hardware-software co-design and AI systems with bit-exact RTL simulation, empirical benchmarks, and live deployments.</p>
         </div>
 
         <article class="case-featured">
-          <div class="case-visual">
-            <img src="assets/minionguard-cover.jpg" alt="MinionGuard dark studio showcase" loading="lazy" />
+          <div class="case-visual" style="background:#ffffff; padding:12px;">
+            <img src="assets/tmfn-datapath.png" alt="TinyMobileFaceNet 8-PE 100MHz RTL Datapath Architecture" style="object-fit:contain;" loading="lazy" />
           </div>
           <div class="case-body">
             <div class="pill-row">
-              <span class="pill-dark">Python CLI</span>
-              <span class="pill-dark">LLM Tool-Calling</span>
-              <span class="pill-dark">CI/CD Security</span>
+              <span class="pill-dark">Flagship · FPGA / VHDL</span>
+              <span class="pill-dark">AMD Spartan-7 XC7S25</span>
+              <span class="pill-dark">Full-INT8 QAT</span>
+              <span class="pill-dark">GHDL Bit-Exact</span>
             </div>
-            <h3>MinionGuard — Deterministic AI Code Gatekeeper</h3>
+            <h3>TinyMobileFaceNet — Zero-DDR INT8 Face Verification Accelerator</h3>
             <p>
-              <strong>Problem:</strong> LLM code reviewers frequently hang or fail nondeterministically in CI pipelines.
-              <br />
-              <strong>Engineering:</strong> Paired static regex/dependency scanners with an agentic review loop and a deterministic fallback synthesis path, ensuring reliable PASS/BLOCK exit codes every run.
+              <strong>Hardware-Software Co-Design:</strong> Compressed MobileFaceNet into <strong>212.84 KB</strong> Full-INT8 weights (<strong>97.43%</strong> 10-Fold LFW, ROC AUC 0.9963) and implemented a 16-state FSMD RTL accelerator in VHDL with <strong>8 parallel PEs + 2 post-proc DSPs</strong> targeting 100 MHz on Spartan-7 with zero external DDR.
             </p>
 
             <div class="bench-box">
-              <div class="bench-title">Empirical latency benchmark (same repository, live run)</div>
+              <div class="bench-title">Verified XC7S25 RTL &amp; GHDL sign-off metrics (18-layer full network)</div>
               <div class="bench-row">
-                <div class="bench-meta"><span>gemini-3.5-flash-lite (PASS)</span><span>8.65s</span></div>
-                <div class="bench-track"><div class="bench-fill" style="width: 22%"></div></div>
+                <div class="bench-meta"><span>GHDL Bit-Exact Match (tb_tmfn_full.vhd)</span><span>128/128 bytes (0 err)</span></div>
+                <div class="bench-track"><div class="bench-fill" style="width: 100%"></div></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>gemma-4-26b-a4b-it (Stall)</span><span>25.0s timeout</span></div>
-                <div class="bench-track"><div class="bench-fill slow" style="width: 62%"></div></div>
+                <div class="bench-meta"><span>DSP48E1 Utilization (8 PE + 2 Post-Proc)</span><span>10 / 80 (12.5%)</span></div>
+                <div class="bench-track"><div class="bench-fill" style="width: 13%"></div></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>gemini-3.6-flash (Thinking)</span><span>40.0s timeout</span></div>
-                <div class="bench-track"><div class="bench-fill slow" style="width: 100%"></div></div>
+                <div class="bench-meta"><span>On-Chip BRAM (Ping-Pong + 32KB Weight Buf)</span><span>18 / 45 RAMB36 (40%)</span></div>
+                <div class="bench-track"><div class="bench-fill" style="width: 40%"></div></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta"><span>Core Compute Latency @ 100 MHz</span><span>10.17 ms (~98.4 FPS)</span></div>
+                <div class="bench-track"><div class="bench-fill" style="width: 26%"></div></div>
               </div>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <a class="btn btn-light" href="https://tuananh810-fake.github.io/minion-guard/" target="_blank" rel="noreferrer">Live demo &amp; video</a>
-              <a class="btn btn-ghost-dark" href="https://github.com/tuananh810-fake/minion-guard" target="_blank" rel="noreferrer">GitHub repository</a>
+              <a class="btn btn-light" href="https://github.com/tuananh810-fake/TinyMobileFaceNet" target="_blank" rel="noreferrer">GitHub &amp; VHDL RTL</a>
+              <a class="btn btn-ghost-dark" href="https://github.com/tuananh810-fake/TinyMobileFaceNet/blob/main/docs/latex_rtl_report_100mhz/Bao_Cao_Thiet_Ke_RTL_TinyMobileFaceNet_100MHz.pdf" target="_blank" rel="noreferrer">28-page RTL Report (PDF)</a>
+              <a class="btn btn-ghost-dark" href="https://github.com/tuananh810-fake/design_digital_and_microservice" target="_blank" rel="noreferrer">ASIC / VHDL Labs</a>
             </div>
           </div>
         </article>
 
         <div class="work-split">
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/minionguard-cover.jpg" alt="MinionGuard AI security gate visual" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="pill-row">
+                  <span class="pill-light">Python CLI</span>
+                  <span class="pill-light">Gemini Tool-Calling</span>
+                  <span class="pill-light">CI/CD Security</span>
+                </div>
+                <h3>MinionGuard — Deterministic AI Code Gatekeeper</h3>
+                <p>
+                  Pre-merge security CLI pairing static secret/dependency scanning with LLM tool-calling review and a deterministic fallback synthesis path so CI pipelines never hang on flaky models.
+                </p>
+              </div>
+              <div class="project-foot">
+                <div class="mini-stats">
+                  <span><strong>8.65s</strong> PASS</span>
+                  <span><strong>3</strong> models benchmarked</span>
+                </div>
+                <div style="display:flex; gap:14px;">
+                  <a class="text-link" href="https://tuananh810-fake.github.io/minion-guard/" target="_blank" rel="noreferrer">Live demo</a>
+                  <a class="text-link" href="https://github.com/tuananh810-fake/minion-guard" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card">
             <div class="project-media">
               <img src="assets/solcheck-cover.jpg" alt="SolCheck VN analytics preview" loading="lazy" />
@@ -782,7 +815,7 @@
                 </div>
                 <h3>SolCheck VN — On-Chain Privacy Inspector</h3>
                 <p>
-                  Browser-native Solana Mainnet inspector built without backend servers. Resolved public RPC CORS and indexed-query 403 restrictions to deliver sub-second wallet balance and clickable Solscan transaction audits.
+                  Browser-native Solana Mainnet inspector built without backend servers. Resolved public RPC CORS and indexed-query 403 restrictions to deliver sub-second wallet balance and clickable Solscan audits.
                 </p>
               </div>
               <div class="project-foot">
@@ -794,39 +827,6 @@
                   <a class="text-link" href="https://tuananh810-fake.github.io/solana-winter-demo/" target="_blank" rel="noreferrer">Live app</a>
                   <a class="text-link" href="https://github.com/tuananh810-fake/solana-winter-demo" target="_blank" rel="noreferrer">Source</a>
                 </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media-arch">
-              <div style="color:#93c5fd; font-weight:500;">Architecture · Pure Python Stdlib Daemon</div>
-              <div style="line-height: 1.8;">
-                <div>GitHub Search API (4 rotating sources)</div>
-                <div style="color:#64748b;">↓ 21-day freshness filter + state dedup</div>
-                <div>5-Key Gemini Quota Rotator (JSON scorer)</div>
-                <div style="color:#34d399;">↓ Markdown + HTML Dashboard + Discord Alert</div>
-              </div>
-              <div style="color:#94a3b8; font-size:11.5px;">Zero external pip packages · Windows &amp; Ubuntu ARM64</div>
-            </div>
-            <div class="project-body">
-              <div>
-                <div class="pill-row">
-                  <span class="pill-light">Python Stdlib</span>
-                  <span class="pill-light">GitHub API</span>
-                  <span class="pill-light">Rate-Limit Resilience</span>
-                </div>
-                <h3>BountyHunter — Automated Issue Radar</h3>
-                <p>
-                  24/7 lightweight engineering monitor that rotates across GitHub search endpoints and Gemini API keys, eliminates stale/honeypot issues via freshness filtering, and publishes scored dashboards.
-                </p>
-              </div>
-              <div class="project-foot">
-                <div class="mini-stats">
-                  <span><strong>0</strong> dependencies</span>
-                  <span><strong>5x</strong> key rotation</span>
-                </div>
-                <a class="text-link" href="#contact">Discuss automation work</a>
               </div>
             </div>
           </article>
@@ -929,9 +929,9 @@
       <div class="resume-sec">
         <h4>Selected Public Projects</h4>
         <ul>
+          <li><strong>TinyMobileFaceNet (VHDL / AMD Spartan-7 XC7S25 / PyTorch INT8 QAT):</strong> Designed a zero-DDR Full-INT8 CNN face-verification accelerator (212.84 KB weights, 97.43% 10-Fold LFW, ROC AUC 0.9963) using an 8-PE + 2-DSP 16-state FSMD architecture (10/80 DSP48E1, 18/45 RAMB36E1, 10.17 ms @ 100 MHz). Verified bit-exact across all 18 layers in GHDL (128/128 output bytes matched against Python golden vectors).</li>
           <li><strong>MinionGuard (Python / Gemini API):</strong> Pre-merge security gatekeeper combining static secret/dependency scanning with agentic LLM review and deterministic fallback logic (verified 8.65s PASS on gemini-3.5-flash-lite).</li>
           <li><strong>SolCheck VN (Vanilla JS / Solana Mainnet RPC):</strong> Zero-dependency browser app inspecting live Solana wallet exposure and clickable Solscan history in 576 ms with 0 console errors.</li>
-          <li><strong>BountyHunter (Python Stdlib / GitHub API):</strong> 24/7 automated issue monitor with 5-key Gemini quota rotation, 21-day freshness filtering, and HTML/Discord reporting.</li>
         </ul>
       </div>
 
