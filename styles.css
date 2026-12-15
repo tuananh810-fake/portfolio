@@ -75,6 +75,8 @@
       font-family: "Bricolage Grotesque", sans-serif;
       font-weight: 700;
       font-size: 18px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-monogram {
       width: 32px;
@@ -113,6 +115,7 @@
       font-weight: 600;
       font-size: 14.5px;
       border: 1px solid transparent;
+      white-space: nowrap;
       transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
     .btn-primary { background: var(--cobalt); color: #fff; }
@@ -373,10 +376,17 @@
     .bench-meta {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
       margin-bottom: 4px;
       color: #e2e8f0;
+    }
+    .bench-meta span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 600;
     }
     .bench-track {
       height: 7px;
@@ -398,8 +408,8 @@
 
     .work-split {
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
     .project-card {
       background: #fff;
@@ -526,11 +536,12 @@
 
     /* Modals (ATS Resume + Technical Article Reader) */
     dialog.modal {
-      width: min(820px, calc(100vw - 32px));
-      max-height: calc(100vh - 48px);
+      width: min(820px, calc(100vw - 24px));
+      max-height: calc(100vh - 36px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 0;
+      overflow: hidden;
       box-shadow: 0 32px 80px -20px rgba(10, 15, 28, 0.45);
       color: var(--ink);
     }
@@ -543,14 +554,15 @@
       top: 0;
       background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
     }
     .modal-body {
-      padding: 28px 32px;
+      padding: 24px 28px;
       overflow-y: auto;
       max-height: calc(100vh - 130px);
     }
@@ -565,11 +577,26 @@
     .resume-sec p, .resume-sec li { font-size: 14.5px; color: var(--ink-2); }
     .resume-sec ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 
+    @media (max-width: 1020px) {
+      .work-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 920px) {
       .hero-grid, .spec-grid, .case-featured, .work-split, .contact-top {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 60px; gap: 8px; }
+      .brand { font-size: 16px; gap: 8px; }
+      .brand-monogram { width: 28px; height: 28px; font-size: 12px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn { padding: 7px 11px; font-size: 12.5px; }
+      .modal-head { padding: 12px 16px; }
+      .modal-head .btn { padding: 7px 12px; font-size: 12.5px; }
+      .modal-body { padding: 18px 16px; }
+      .bench-meta { flex-direction: column; gap: 2px; }
     }
     @media print {
       header, main, footer, .modal-head { display: none !important; }
