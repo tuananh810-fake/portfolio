@@ -3,431 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tuan Anh — Digital IC Verification &amp; Software Systems Engineer</title>
-  <meta name="description" content="Portfolio of Tuan Anh — Digital IC design & RTL verification engineer (Verilog, SystemVerilog, VHDL, FPGA) building deterministic Python automation, AI auditing tools, and zero-bloat web apps." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0F1C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='14'%3ETA%3C/text%3E%3C/svg%3E" />
+  <title>Tuan Anh: small systems, checked</title>
+  <meta name="description" content="Tuan Anh builds small AI models for hardware, and payment tools for freelancers. Each project links to its code, its tests and what is not finished." />
+  <meta name="theme-color" content="#e6eedb" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e6eedb'/%3E%3Cg fill='%231b2a2b'%3E%3Crect x='5' y='8' width='4' height='8'/%3E%3Crect x='14' y='4' width='4' height='12'/%3E%3Crect x='23' y='11' width='4' height='5'/%3E%3C/g%3E%3Cg fill='%231d48c4'%3E%3Crect x='5' y='17' width='4' height='8'/%3E%3Crect x='14' y='17' width='4' height='12'/%3E%3Crect x='23' y='17' width='4' height='5'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2.2" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3.0" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-monogram">TA</span>
-        <span>Tuan Anh</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#ic-engineering">IC &amp; Verification</a>
-        <a href="#work">Selected Work</a>
-        <a href="#writing">Writing</a>
+  <header class="intro">
+    <div class="wrap top">
+      <strong>Tuan Anh</strong>
+      <nav aria-label="Primary">
+        <a href="#work">Projects</a>
+        <a href="#ai">How I use AI</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="nav-actions">
-        <button type="button" class="btn btn-outline" id="openResumeNav">Resume / CV</button>
-        <a class="btn btn-primary" href="#contact">Get in touch</a>
+    </div>
+    <div class="wrap">
+      <h1>I build small systems and check that they work</h1>
+      <p class="lede">I'm Tuan Anh, based in Vietnam. I work on tiny AI models meant for hardware, and on tools that help freelancers get paid.</p>
+
+      <div class="bench">
+        <svg id="chart" viewBox="0 0 1024 200" preserveAspectRatio="none" role="img" aria-label="Two rows of 128 numbers from my face verification model, one from each program, compared side by side"></svg>
+        <div class="bench-foot">
+          <div>
+            <p class="result" id="result" aria-live="polite">128 of 128 numbers match</p>
+            <p>These are real outputs of my face verification model. <span class="key-ref">Top: the reference program.</span> <span class="key-sim">Bottom: a simulation of the hardware data layout.</span> They must agree on every bit.</p>
+          </div>
+          <button type="button" id="break">Break one number</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
+  <main class="wrap">
+    <section id="work">
+      <h2>Projects</h2>
+
+      <article class="project wide">
         <div>
-          <div class="status-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            Open to Engineering Roles &amp; Select Technical Contracts (UTC+7)
-          </div>
-          <h1>Digital IC verification meets deterministic software automation.</h1>
-          <p class="hero-lead">
-            I am Tuan Anh, an engineer working across RTL design and digital verification (Verilog, SystemVerilog, VHDL, FPGA) alongside Python automation pipelines, LLM auditing tools, and fast web interfaces.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">Explore selected work</a>
-            <button type="button" class="btn btn-outline" id="openResumeHero">View ATS Resume (PDF)</button>
-          </div>
+          <h3>TinyMobileFaceNet</h3>
+          <p>Tells whether two photos show the same person. The model takes 213 KB and uses only whole numbers, so it could fit on a small chip.</p>
+          <dl class="facts">
+            <dt>Result</dt><dd>97.43% on LFW, a public test of 6,000 photo pairs. The full-precision version scores 97.98%.</dd>
+            <dt>Check it</dt><dd>9 automated tests compare every layer bit for bit. They run offline in seconds.</dd>
+            <dt>Not done</dt><dd>The public code is the model and its reference data. It has not been shown running on a chip.</dd>
+          </dl>
         </div>
+        <div class="links"><a href="https://github.com/tuananh810-fake/TinyMobileFaceNet">Code and weights</a></div>
+      </article>
 
-        <aside class="dossier" aria-label="Engineering profile summary">
-          <div class="dossier-head">
-            <img class="dossier-avatar" src="assets/avatar.png" alt="Tuan Anh profile emblem" />
-            <div>
-              <div class="dossier-name">Tuan Anh</div>
-              <div class="dossier-role">IC Verification &amp; Systems Engineer</div>
-            </div>
-          </div>
-          <div class="dossier-rows">
-            <div class="dossier-row">
-              <span>Hardware</span>
-              <strong>VHDL, Verilog, SystemVerilog, Spartan-7</strong>
-            </div>
-            <div class="dossier-row">
-              <span>Verification</span>
-              <strong>GHDL Bit-Exact TB, Python Golden Models</strong>
-            </div>
-            <div class="dossier-row">
-              <span>Software &amp; AI</span>
-              <strong>Python, PyTorch QAT, Gemini API, Web</strong>
-            </div>
-            <div class="dossier-row">
-              <span>Location</span>
-              <strong>Vietnam (UTC+7, Remote-ready)</strong>
-            </div>
-          </div>
-          <div class="dossier-links">
-            <a class="dossier-link" href="https://github.com/tuananh810-fake" target="_blank" rel="noreferrer">GitHub</a>
-            <a class="dossier-link" href="https://www.fiverr.com/anhtun231" target="_blank" rel="noreferrer">Fiverr</a>
-            <a class="dossier-link" href="https://x.com/CuNinlgg8" target="_blank" rel="noreferrer">X / Updates</a>
-          </div>
-        </aside>
-      </div>
+      <article class="project">
+        <div>
+          <h3>OrbitEscrow</h3>
+          <p>A client locks a payment, and it moves only when two of three people sign. The freelancer never has to buy the network's own coin, not even to withdraw.</p>
+          <dl class="facts">
+            <dt>Check it</dt><dd>Press one button on the live page. It runs the whole payment on the Stellar test network and links to each public record.</dd>
+            <dt>Not done</dt><dd>Test money only, and no security audit. The work check compares words and code. It cannot prove the code is good.</dd>
+          </dl>
+          <p class="links"><a href="https://tuananh810-fake.github.io/orbit-escrow/">Try it</a><a href="https://github.com/tuananh810-fake/orbit-escrow">Code</a></p>
+        </div>
+        <a href="https://tuananh810-fake.github.io/orbit-escrow/"><img src="assets/orbitescrow.png" width="1280" height="720" alt="OrbitEscrow after a finished payment: 250 USDC released with two of three signatures" loading="lazy" /></a>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>SolCheck VN</h3>
+          <p>Shows Vietnamese freelancers how much money arrives by bank wire, Payoneer or USDC, after fees. It also makes payment QR codes and checks a Solana wallet for risky permissions.</p>
+          <dl class="facts">
+            <dt>What I fixed</dt><dd>My first version left out the cost of turning USDC into VND, which made USDC look better than it is. For large transfers, a bank wire can win.</dd>
+            <dt>Not done</dt><dd>Fees are estimates you can edit. The full spam-token scan is written but not switched on.</dd>
+          </dl>
+          <p class="links"><a href="https://tuananh810-fake.github.io/solana-winter-demo/">Try it (Vietnamese)</a><a href="https://github.com/tuananh810-fake/solana-winter-demo">Code</a></p>
+        </div>
+        <a href="https://tuananh810-fake.github.io/solana-winter-demo/"><img src="assets/solcheck.png" width="1280" height="720" alt="SolCheck VN comparing what a freelancer receives from 300 USD by three routes" loading="lazy" /></a>
+      </article>
+
+      <article class="project wide">
+        <div>
+          <h3>MinionGuard</h3>
+          <p>Scans a Python project for leaked keys and unpinned packages before release, and blocks the release if it finds any.</p>
+          <dl class="facts">
+            <dt>Check it</dt><dd>While building it I hit problems in the OpenMinion library and reported them. A maintainer confirmed <a href="https://github.com/openminion/openminion/issues/1177">#1177</a> and <a href="https://github.com/openminion/openminion/issues/1178">#1178</a>.</dd>
+          </dl>
+        </div>
+        <div class="links"><a href="https://tuananh810-fake.github.io/minion-guard/">Try it</a><a href="https://github.com/tuananh810-fake/minion-guard">Code</a></div>
+      </article>
+
+      <ul class="small">
+        <li><a href="https://github.com/tuananh810-fake/design_digital_and_microservice">Digital design labs</a>: GCD and selection sort in VHDL, split into controller and datapath.</li>
+        <li><a href="https://github.com/tuananh810-fake/ToolLyrics">ToolLyrics</a>: times song lyrics word by word, on your own computer.</li>
+        <li><a href="https://github.com/tuananh810-fake/LibraryOOP">Library manager</a>: a Java desktop app, built with three classmates.</li>
+      </ul>
     </section>
 
-    <section class="band band-tinted" id="ic-engineering">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Digital IC Design &amp; Verification</h2>
-          </div>
-          <p>Core hardware engineering discipline applied to synthesizable RTL, functional sign-off, and automated Python verification flows.</p>
-        </div>
-
-        <div class="spec-grid">
-          <article class="spec-card">
-            <div>
-              <h3>RTL Micro-Architecture</h3>
-              <p>Clean, synthesizable digital blocks structured with strict separation between control FSMs and datapath logic.</p>
-            </div>
-            <ul class="spec-list">
-              <li>Verilog, SystemVerilog &amp; VHDL RTL coding</li>
-              <li>FSMD / ASMD controllers &amp; pipelined datapaths</li>
-              <li>Lint-clean design (zero unintended latches)</li>
-            </ul>
-          </article>
-
-          <article class="spec-card">
-            <div>
-              <h3>Digital Verification &amp; Golden Models</h3>
-              <p>Specification-driven verification combining self-checking testbenches with independent Python reference models.</p>
-            </div>
-            <ul class="spec-list">
-              <li>Directed &amp; constrained-random testbenches</li>
-              <li>Cycle-accurate Python golden model comparison</li>
-              <li>Waveform debugging &amp; functional coverage review</li>
-            </ul>
-          </article>
-
-          <article class="spec-card">
-            <div>
-              <h3>FPGA Sign-Off &amp; Review</h3>
-              <p>Pre-synthesis and timing-aware audits targeting AMD Vivado / Spartan-7 and Intel Quartus toolchains.</p>
-            </div>
-            <ul class="spec-list">
-              <li>Clocking architecture, reset synchronizers &amp; CDC checks</li>
-              <li>BRAM / DSP resource utilization &amp; INT8 quantization</li>
-              <li>Reproducible regression scripts in Python</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="work">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Selected Engineering Systems</h2>
-          </div>
-          <p>Publicly verifiable hardware-software co-design and AI systems with bit-exact RTL simulation, empirical benchmarks, and live deployments.</p>
-        </div>
-
-        <article class="case-featured">
-          <div class="case-visual" style="background:#ffffff; padding:12px;">
-            <img src="assets/tmfn-datapath.png" alt="TinyMobileFaceNet 8-PE 100MHz RTL Datapath Architecture" style="object-fit:contain;" loading="lazy" />
-          </div>
-          <div class="case-body">
-            <div class="pill-row">
-              <span class="pill-dark">Flagship · FPGA / VHDL</span>
-              <span class="pill-dark">AMD Spartan-7 XC7S25</span>
-              <span class="pill-dark">Full-INT8 QAT</span>
-              <span class="pill-dark">GHDL Bit-Exact</span>
-            </div>
-            <h3>TinyMobileFaceNet — Zero-DDR INT8 Face Verification Accelerator</h3>
-            <p>
-              <strong>Hardware-Software Co-Design:</strong> Compressed MobileFaceNet into <strong>212.84 KB</strong> Full-INT8 weights (<strong>97.43%</strong> 10-Fold LFW, ROC AUC 0.9963) and implemented a 16-state FSMD RTL accelerator in VHDL with <strong>8 parallel PEs + 2 post-proc DSPs</strong> targeting 100 MHz on Spartan-7 with zero external DDR.
-            </p>
-
-            <div class="bench-box">
-              <div class="bench-title">Verified XC7S25 RTL &amp; GHDL sign-off metrics (18-layer full network)</div>
-              <div class="bench-row">
-                <div class="bench-meta"><span>GHDL Bit-Exact Match (tb_tmfn_full.vhd)</span><span>128/128 bytes (0 err)</span></div>
-                <div class="bench-track"><div class="bench-fill" style="width: 100%"></div></div>
-              </div>
-              <div class="bench-row">
-                <div class="bench-meta"><span>DSP48E1 Utilization (8 PE + 2 Post-Proc)</span><span>10 / 80 (12.5%)</span></div>
-                <div class="bench-track"><div class="bench-fill" style="width: 13%"></div></div>
-              </div>
-              <div class="bench-row">
-                <div class="bench-meta"><span>On-Chip BRAM (Ping-Pong + 32KB Weight Buf)</span><span>18 / 45 RAMB36 (40%)</span></div>
-                <div class="bench-track"><div class="bench-fill" style="width: 40%"></div></div>
-              </div>
-              <div class="bench-row">
-                <div class="bench-meta"><span>Core Compute Latency @ 100 MHz</span><span>10.17 ms (~98.4 FPS)</span></div>
-                <div class="bench-track"><div class="bench-fill" style="width: 26%"></div></div>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <a class="btn btn-light" href="https://github.com/tuananh810-fake/TinyMobileFaceNet" target="_blank" rel="noreferrer">GitHub &amp; VHDL RTL</a>
-              <a class="btn btn-ghost-dark" href="https://github.com/tuananh810-fake/TinyMobileFaceNet/blob/main/docs/latex_rtl_report_100mhz/Bao_Cao_Thiet_Ke_RTL_TinyMobileFaceNet_100MHz.pdf" target="_blank" rel="noreferrer">28-page RTL Report (PDF)</a>
-              <a class="btn btn-ghost-dark" href="https://github.com/tuananh810-fake/design_digital_and_microservice" target="_blank" rel="noreferrer">ASIC / VHDL Labs</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="work-split">
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/orbitescrow-cover.svg" alt="OrbitEscrow v3.3 Stellar L1 and Soroban Protocol 30 visual" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div>
-                <div class="pill-row">
-                  <span class="pill-light">Stellar L1</span>
-                  <span class="pill-light">Soroban P30</span>
-                  <span class="pill-light">x402 · 9 MCP</span>
-                </div>
-                <h3>OrbitEscrow v3.3 — Zero-XLM Multi-Sig USDC Escrow &amp; Soroban P30</h3>
-                <p>
-                  Zero-custody 2-of-3 Multi-Sig USDC escrow on Stellar Testnet with complete 0.0000000 XLM contractor lifecycle (CAP-33 + CAP-15 Fee-Bump), live Soroban Protocol 30 attestation contract (3.2 KB WASM), HTTP 402 (x402) pay-per-audit, and trustless Horizon Vault Auditor.
-                </p>
-              </div>
-              <div class="project-foot">
-                <div class="mini-stats">
-                  <span><strong>19/19</strong> checks PASS</span>
-                  <span><strong>0 XLM</strong> end-to-end</span>
-                </div>
-                <div style="display:flex; gap:14px;">
-                  <a class="text-link" href="https://tuananh810-fake.github.io/orbit-escrow/" target="_blank" rel="noreferrer">Live demo</a>
-                  <a class="text-link" href="https://github.com/tuananh810-fake/orbit-escrow" target="_blank" rel="noreferrer">GitHub</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/minionguard-cover.jpg" alt="MinionGuard AI security gate visual" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div>
-                <div class="pill-row">
-                  <span class="pill-light">Python CLI</span>
-                  <span class="pill-light">Gemini Tool-Calling</span>
-                  <span class="pill-light">CI/CD Security</span>
-                </div>
-                <h3>MinionGuard v2.1 — Modular OpenMinion &amp; Cortensor PoI Auditor</h3>
-                <p>
-                  Modular pre-release security CLI exercising all 10/10 OpenMinion 0.1.26 building blocks (forced READ_ONLY scanners, MemoryBundle delta tracking, offline peer Handoff, Agent.run_stream, 3-miner BFT PoI quorum via Cosine + Jensen-Shannon divergence, confirmed upstream Issue #1177, and SARIF 2.1.0 CI gating).
-                </p>
-              </div>
-              <div class="project-foot">
-                <div class="mini-stats">
-                  <span><strong>25/25</strong> tests PASS</span>
-                  <span><strong>10/10</strong> SDK blocks</span>
-                </div>
-                <div style="display:flex; gap:14px;">
-                  <a class="text-link" href="https://tuananh810-fake.github.io/minion-guard/" target="_blank" rel="noreferrer">Live demo</a>
-                  <a class="text-link" href="https://github.com/tuananh810-fake/minion-guard" target="_blank" rel="noreferrer">GitHub</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media">
-              <img src="assets/solcheck-cover.jpg" alt="SolCheck VN analytics preview" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div>
-                <div class="pill-row">
-                  <span class="pill-light">Solana Mainnet RPC</span>
-                  <span class="pill-light">Ed25519 ATA PDA</span>
-                  <span class="pill-light">Token-2022 Privacy</span>
-                </div>
-                <h3>SolCheck VN v2.3 — Solana Pay QR &amp; On-Chain Privacy Inspector</h3>
-                <p>
-                  Modular zero-backend Solana Mainnet web app for Vietnamese freelancers: 3-way VND remittance comparator, offline RFC Solana Pay SVG QR invoices, pure-JS Ed25519 ATA PDA live token reader (USDC/USDT/PYUSD via getMultipleAccounts), and interactive Token-2022 Confidential Transfers privacy breakdown.
-                </p>
-              </div>
-              <div class="project-foot">
-                <div class="mini-stats">
-                  <span><strong>10/10</strong> CI tests PASS</span>
-                  <span><strong>0</strong> backend servers</span>
-                </div>
-                <div style="display:flex; gap:14px;">
-                  <a class="text-link" href="https://tuananh810-fake.github.io/solana-winter-demo/" target="_blank" rel="noreferrer">Live app</a>
-                  <a class="text-link" href="https://github.com/tuananh810-fake/solana-winter-demo" target="_blank" rel="noreferrer">Source</a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-tinted" id="writing">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Engineering Notes &amp; Benchmarks</h2>
-          </div>
-          <p>Empirical findings from building and stress-testing real tools — written with reproducible measurements.</p>
-        </div>
-
-        <article class="writing-card">
-          <div>
-            <div class="writing-meta">Benchmark Note · Dec 2026 · 4 min read</div>
-            <h3>Why Fast Non-Thinking Models Beat Thinking Models in Strict Tool-Calling CI Loops</h3>
-            <p>
-              Real latency and reliability data comparing gemini-3.5-flash-lite, gemini-3.6-flash, and gemma-4-26b-a4b-it on multi-tool security audits — plus how to design deterministic fallbacks for production pipelines.
-            </p>
-          </div>
-          <button type="button" class="btn btn-dark" id="openArticleBtn">Read full note</button>
-        </article>
-      </div>
+    <section id="ai">
+      <h2>How I use AI</h2>
+      <p>AI coding tools wrote most of the code in my recent projects. I choose the problem, set the rules, run the tests and decide what to fix or drop.</p>
+      <p>AI output often looks finished when it is not. So each project here says how to check it and what is still missing.</p>
     </section>
   </main>
 
-  <footer class="contact-band" id="contact">
-    <div class="container">
-      <div class="contact-top">
-        <div>
-          <h2>Open to engineering teams and select technical contracts.</h2>
-          <p>
-            Whether you are hiring for Digital IC / RTL Verification, Python verification automation, or need a focused technical deliverable — reach out directly via GitHub, Resume, or Fiverr.
-          </p>
-        </div>
-
-        <div class="contact-cards">
-          <div class="contact-option">
-            <div>
-              <strong>For Hiring Managers &amp; Recruiters</strong>
-              <span>Review ATS Resume or inspect public repositories</span>
-            </div>
-            <button type="button" class="btn btn-light" id="openResumeFoot">Open CV</button>
-          </div>
-          <div class="contact-option">
-            <div>
-              <strong>For Contract &amp; Freelance Scopes</strong>
-              <span>RTL/Testbenches, Python automation, AI bots &amp; web</span>
-            </div>
-            <a class="btn btn-ghost-dark" href="https://www.fiverr.com/anhtun231" target="_blank" rel="noreferrer">Fiverr</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="foot-bar">
-        <span>© 2026 Tuan Anh — Digital IC Verification &amp; Software Systems.</span>
-        <div class="foot-links">
-          <a href="https://github.com/tuananh810-fake" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.fiverr.com/anhtun231" target="_blank" rel="noreferrer">Fiverr</a>
-          <a href="https://x.com/CuNinlgg8" target="_blank" rel="noreferrer">X / Twitter</a>
-        </div>
-      </div>
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="links"><a href="https://github.com/tuananh810-fake">GitHub</a><a href="https://x.com/CuNinlgg8">X</a><a href="https://www.fiverr.com/anhtun231">Fiverr</a></p>
     </div>
   </footer>
 
-  <!-- Print-to-PDF ATS Resume Modal -->
-  <dialog class="modal" id="resumeModal" aria-labelledby="resumeTitle">
-    <div class="modal-head">
-      <strong id="resumeTitle" style="font-family:'Bricolage Grotesque',sans-serif; font-size:18px;">ATS Resume — Tuan Anh</strong>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
-        <button type="button" class="btn btn-outline" data-close="resumeModal">Close</button>
-      </div>
-    </div>
-    <div class="modal-body">
-      <div style="margin-bottom:20px;">
-        <h3 style="font-size:26px; margin-bottom:4px;">Tuan Anh</h3>
-        <div style="color:var(--muted); font-size:14.5px;">
-          Digital IC Design, RTL Verification &amp; AI Automation Engineer · Vietnam (UTC+7) · GitHub: github.com/tuananh810-fake
-        </div>
-      </div>
-
-      <div class="resume-sec">
-        <h4>Summary</h4>
-        <p>Hardware and software engineer combining Digital IC Design &amp; RTL Verification (Verilog, SystemVerilog, VHDL, FPGA Vivado) with deterministic Python automation, LLM tool-calling pipelines, and zero-bloat web applications.</p>
-      </div>
-
-      <div class="resume-sec">
-        <h4>Core Technical Skills</h4>
-        <ul>
-          <li><strong>Digital IC &amp; Verification:</strong> Verilog, SystemVerilog, VHDL, FSM/FSMD &amp; Datapath RTL, Self-Checking Testbenches, Waveform Analysis, Clock/Reset/CDC Audits, AMD Vivado, Python Golden Reference Models.</li>
-          <li><strong>Software &amp; AI:</strong> Python 3, TypeScript, JavaScript, REST/JSON-RPC APIs, Gemini API Tool-Calling, Structured JSON Outputs, Automated CLI &amp; CI Tooling.</li>
-        </ul>
-      </div>
-
-      <div class="resume-sec">
-        <h4>Selected Public Projects</h4>
-        <ul>
-          <li><strong>TinyMobileFaceNet (VHDL / AMD Spartan-7 XC7S25 / PyTorch INT8 QAT):</strong> Designed a zero-DDR Full-INT8 CNN face-verification accelerator (212.84 KB weights, 97.43% 10-Fold LFW, ROC AUC 0.9963) using an 8-PE + 2-DSP 16-state FSMD architecture (10/80 DSP48E1, 18/45 RAMB36E1, 10.17 ms @ 100 MHz). Verified bit-exact across all 18 layers in GHDL (128/128 output bytes matched against Python golden vectors).</li>
-          <li><strong>OrbitEscrow v3.3 (Stellar L1 / Soroban Protocol 30 / x402 / 9-Tool MCP):</strong> Zero-custody 2-of-3 Multi-Sig USDC escrow on Stellar Testnet with complete 0.0000000 XLM lifecycle (CAP-33 + CAP-15 Fee-Bump), live Soroban Protocol 30 attestation contract (3.2 KB WASM), HTTP 402 (x402) USDC pay-per-audit, trustless Horizon Vault Auditor, and 19/19 passing automated + live testnet checks.</li>
-          <li><strong>MinionGuard v2.1 (Python / OpenMinion 0.1.26 / Cortensor PoI):</strong> Modular pre-release security &amp; Cortensor config auditor covering all 10/10 OpenMinion building blocks (MemoryBundle delta, peer Handoff, Agent.run_stream, read-only critic subagent), 3-miner BFT PoI quorum, confirmed upstream Issue #1177, SARIF 2.1.0 CI gate, and 25/25 passing tests.</li>
-          <li><strong>SolCheck VN v2.3 (Modular JS / Solana Mainnet RPC / Ed25519 PDA):</strong> Zero-backend Vietnamese remittance comparator, offline SVG QR Solana Pay generator, pure-JS Ed25519 ATA PDA live token reader, and Token-2022 Confidential Transfers privacy inspector (10/10 automated CI tests).</li>
-        </ul>
-      </div>
-
-      <div class="resume-sec" style="margin-bottom:0;">
-        <h4>Languages</h4>
-        <p>Vietnamese (Native) · English (Technical documentation, code review, written engineering communication).</p>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Technical Article Reader Modal -->
-  <dialog class="modal" id="articleModal" aria-labelledby="articleTitle">
-    <div class="modal-head">
-      <strong id="articleTitle" style="font-family:'Bricolage Grotesque',sans-serif; font-size:17px;">Engineering Note</strong>
-      <button type="button" class="btn btn-outline" data-close="articleModal">Close</button>
-    </div>
-    <div class="modal-body">
-      <h3 style="font-size:26px; margin-bottom:12px;">Why Fast Non-Thinking Models Beat Thinking Models in Strict Tool-Calling CI Loops</h3>
-      <p style="color:var(--muted); margin-top:0;">Empirical takeaways from building MinionGuard (Python + OpenMinion + Gemini API).</p>
-      <p>When wiring an LLM into a pre-merge CI security gate, raw reasoning depth matters less than <strong>predictable tool dispatch</strong> and <strong>bounded latency</strong>. Running identical 3-tool repository audits across three Gemini-family models exposed a sharp gap:</p>
-      <ul>
-        <li><strong>gemini-3.5-flash-lite:</strong> Completed all 3 tool calls and returned a verified PASS/BLOCK verdict in <strong>8.4–9.4s</strong> with zero timeouts.</li>
-        <li><strong>gemini-3.6-flash (thinking):</strong> Executed all 3 tools accurately but spent remaining budget inside reasoning tokens, hitting the 40s turn timeout before emitting the final summary.</li>
-        <li><strong>gemma-4-26b-a4b-it:</strong> Passed provider health checks (2.8s) but stalled prior to strict tool-call dispatch at 25s.</li>
-      </ul>
-      <p><strong>Architectural lesson:</strong> Never let a CI gate fail silently on an unverified LLM closure verdict. Combine fast deterministic static checks with a lightweight tool-calling model, and synthesize verified tool outputs deterministically whenever the closure judge flakes.</p>
-      <p style="margin-bottom:0;">Full reproducible code &amp; test suite: <a class="text-link" href="https://github.com/tuananh810-fake/minion-guard" target="_blank" rel="noreferrer">github.com/tuananh810-fake/minion-guard</a></p>
-    </div>
-  </dialog>
-
   <script>
-    const resumeModal = document.getElementById("resumeModal");
-    const articleModal = document.getElementById("articleModal");
+    // final_embedding_128d_int8.txt from the TinyMobileFaceNet repository
+    const reference = [70,-19,6,24,13,21,26,-3,-21,12,-35,19,-43,17,-8,21,-10,-31,-29,-36,-33,-24,3,48,8,-32,-38,22,30,-45,-19,-18,6,17,-22,-16,-5,-25,61,-5,8,15,33,6,-37,18,3,-63,33,39,-12,41,37,-28,-2,21,19,-19,-18,4,-4,-37,7,7,53,33,3,6,-62,12,11,-4,-41,1,-28,6,-13,16,43,-29,3,-3,31,-3,-47,-50,-38,1,-9,-29,41,-10,23,-16,9,-4,3,-22,31,19,-17,-17,-20,1,-13,15,-25,-4,7,22,-36,40,-3,16,52,1,75,32,-62,-1,29,-23,-1,-32,10,-12,21,-13];
+    const simulated = [...reference];
+    const chart = document.getElementById('chart');
+    const result = document.getElementById('result');
+    const button = document.getElementById('break');
 
-    ["openResumeNav", "openResumeHero", "openResumeFoot"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", () => resumeModal.showModal());
-    });
-    document.getElementById("openArticleBtn").addEventListener("click", () => articleModal.showModal());
+    function draw() {
+      const bar = (value, i, side, bad) => {
+        const h = Math.max(2, Math.abs(value) * 1.2);
+        return `<rect class="${bad ? 'bad' : side}" x="${i * 8 + 1}" width="6" height="${h}" y="${side === 'ref' ? 97 - h : 103}"><title>Number ${i + 1}: ${value}</title></rect>`;
+      };
+      const wrong = reference.findIndex((v, i) => v !== simulated[i]);
+      chart.innerHTML = '<line class="axis" x1="0" x2="1024" y1="100" y2="100"/>' +
+        reference.map((v, i) => bar(v, i, 'ref', false) + bar(simulated[i], i, 'sim', i === wrong)).join('');
+      result.className = wrong < 0 ? 'result' : 'result fail';
+      result.textContent = wrong < 0
+        ? '128 of 128 numbers match'
+        : `Caught it: number ${wrong + 1} should be ${reference[wrong]}, but got ${simulated[wrong]}`;
+      button.textContent = wrong < 0 ? 'Break one number' : 'Put it back';
+    }
 
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = document.getElementById(btn.dataset.close);
-        if (target) target.close();
-      });
+    button.addEventListener('click', () => {
+      const wrong = reference.findIndex((v, i) => v !== simulated[i]);
+      if (wrong >= 0) simulated[wrong] = reference[wrong];
+      else {
+        const i = Math.floor(Math.random() * reference.length);
+        simulated[i] = reference[i] > 0 ? reference[i] - 64 : reference[i] + 64;
+      }
+      draw();
     });
-
-    [resumeModal, articleModal].forEach((dlg) => {
-      dlg.addEventListener("click", (e) => {
-        if (e.target === dlg) dlg.close();
-      });
-    });
+    draw();
   </script>
 </body>
 </html>
