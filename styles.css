@@ -27,6 +27,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .top nav a { color: var(--ink); font-weight: 500; padding: 6px 0; }
 .lede { font-size: 1.3rem; line-height: 1.5; margin-top: 22px; max-width: 48ch; }
+.ask { font-size: 1.3rem; font-weight: 600; margin-top: 14px; }
 
 .bench { margin-top: clamp(36px, 6vw, 64px); }
 .bench svg { display: block; width: 100%; height: clamp(150px, 21vw, 230px); }
