@@ -51,7 +51,8 @@
           <dl class="facts">
             <dt>Result</dt><dd>97.43% on LFW, a public test of 6,000 photo pairs. The full-precision version scores 97.98%.</dd>
             <dt>Check it</dt><dd>9 automated tests compare every layer bit for bit. They run offline in seconds.</dd>
-            <dt>Not done</dt><dd>The public code is the model and its reference data. It has not been shown running on a chip.</dd>
+            <dt>My part</dt><dd>AI wrote the code. I took techniques from research papers, such as pipelining and ways to cut computation, and had the AI use them.</dd>
+            <dt>Not done</dt><dd>A <a href="https://github.com/tuananh810-fake/TinyMobileFaceNet/tree/995580a/rtl">VHDL circuit</a> for the model gives the same 128 numbers in simulation. It has not been tested on a chip.</dd>
           </dl>
         </div>
         <div class="links"><a href="https://github.com/tuananh810-fake/TinyMobileFaceNet">Code and weights</a></div>
@@ -95,15 +96,15 @@
       </article>
 
       <ul class="small">
-        <li><a href="https://github.com/tuananh810-fake/design_digital_and_microservice">Digital design labs</a>: GCD and selection sort in VHDL, split into controller and datapath.</li>
+        <li><a href="https://github.com/tuananh810-fake/design_digital_and_microservice">Digital design labs</a>: GCD and selection sort in VHDL, split into controller and datapath. I wrote these myself.</li>
         <li><a href="https://github.com/tuananh810-fake/ToolLyrics">ToolLyrics</a>: times song lyrics word by word, on your own computer.</li>
-        <li><a href="https://github.com/tuananh810-fake/LibraryOOP">Library manager</a>: a Java desktop app, built with three classmates.</li>
+        <li><a href="https://github.com/tuananh810-fake/LibraryOOP">Library manager</a>: a Java desktop app, built with three classmates. I wrote basic logic such as storage, search and borrowing rules.</li>
       </ul>
     </section>
 
     <section id="ai">
       <h2>How I use AI</h2>
-      <p>AI coding tools wrote most of the code in my recent projects. I choose the problem, set the rules, run the tests and decide what to fix or drop.</p>
+      <p>I wrote the VHDL labs and my part of the library manager myself. AI coding tools wrote the code in the other projects. There, I choose the problem, set the rules, run the tests and decide what to fix or drop.</p>
       <p>AI output often looks finished when it is not. So each project here says how to check it and what is still missing.</p>
     </section>
   </main>
