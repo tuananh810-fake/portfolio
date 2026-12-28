@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3.1" />
+  <link rel="stylesheet" href="./styles.css?v=3.2" />
 </head>
 <body>
   <header class="intro">
@@ -50,12 +50,12 @@
           <p>Tells whether two photos show the same person. The model takes 213 KB and uses only whole numbers, so it could fit on a small chip.</p>
           <dl class="facts">
             <dt>Result</dt><dd>97.43% on LFW, a public test of 6,000 photo pairs. The full-precision version scores 97.98%.</dd>
-            <dt>Check it</dt><dd>9 automated tests compare every layer bit for bit. They run offline in seconds.</dd>
+            <dt>Check it</dt><dd>It runs in your browser. Pick two photos, or press one button to compare all 18 layers with the original.</dd>
             <dt>My part</dt><dd>AI wrote the code. I took techniques from research papers, such as pipelining and ways to cut computation, and had the AI use them.</dd>
             <dt>Not done</dt><dd>A <a href="https://github.com/tuananh810-fake/TinyMobileFaceNet/tree/995580a/rtl">VHDL circuit</a> for the model gives the same 128 numbers in simulation. It has not been tested on a chip.</dd>
           </dl>
         </div>
-        <div class="links"><a href="https://github.com/tuananh810-fake/TinyMobileFaceNet">Code and weights</a></div>
+        <div class="links"><a href="./face/">Try it with two photos</a><a href="https://github.com/tuananh810-fake/TinyMobileFaceNet">Code and weights</a></div>
       </article>
 
       <article class="project">
@@ -95,9 +95,22 @@
         <div class="links"><a href="https://tuananh810-fake.github.io/minion-guard/">Try it</a><a href="https://github.com/tuananh810-fake/minion-guard">Code</a></div>
       </article>
 
+      <article class="project">
+        <div>
+          <h3>ToolLyrics</h3>
+          <p>Finds when each word of a song is sung, then plays the lyrics like a karaoke screen. When two voices overlap, each gets its own line and colour.</p>
+          <dl class="facts">
+            <dt>Check it</dt><dd>It runs on your own computer, so there is no live page. The video shows an older look.</dd>
+            <dt>My part</dt><dd>AI wrote the code. I set the goals, tested it on real songs and decided what to fix.</dd>
+            <dt>Not done</dt><dd>The timing error has not been measured.</dd>
+          </dl>
+          <p class="links"><a href="https://youtu.be/pGL_P1N9M38">Video</a><a href="https://github.com/tuananh810-fake/ToolLyrics">Code</a></p>
+        </div>
+        <a href="https://github.com/tuananh810-fake/ToolLyrics"><img src="assets/toollyrics.png" width="1280" height="720" alt="ToolLyrics playing an invented song. The main voice fills in yellow and a second voice fills in pink." loading="lazy" /></a>
+      </article>
+
       <ul class="small">
         <li><a href="https://github.com/tuananh810-fake/design_digital_and_microservice">Digital design labs</a>: GCD and selection sort in VHDL, split into controller and datapath. I wrote these myself.</li>
-        <li><a href="https://github.com/tuananh810-fake/ToolLyrics">ToolLyrics</a>: times song lyrics word by word, on your own computer.</li>
         <li><a href="https://github.com/tuananh810-fake/LibraryOOP">Library manager</a>: a Java desktop app, built with three classmates. I wrote basic logic such as storage, search and borrowing rules.</li>
       </ul>
     </section>

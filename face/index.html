@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyMobileFaceNet: are these two photos the same person?</title>
+  <meta name="description" content="A 213 KB face model that uses only whole numbers, running in your browser. Pick two photos and see whether they show the same person. Nothing is uploaded." />
+  <meta name="theme-color" content="#e6eedb" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e6eedb'/%3E%3Cg fill='%231b2a2b'%3E%3Crect x='5' y='8' width='4' height='8'/%3E%3Crect x='14' y='4' width='4' height='12'/%3E%3Crect x='23' y='11' width='4' height='5'/%3E%3C/g%3E%3Cg fill='%231d48c4'%3E%3Crect x='5' y='17' width='4' height='8'/%3E%3Crect x='14' y='17' width='4' height='12'/%3E%3Crect x='23' y='17' width='4' height='5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=3.2" />
+  <link rel="stylesheet" href="./face.css?v=1" />
+</head>
+<body>
+  <header class="intro">
+    <div class="wrap top">
+      <strong><a href="../">Tuan Anh</a></strong>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#good">How good is it</a>
+        <a href="https://github.com/tuananh810-fake/TinyMobileFaceNet">Code</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <h1>Are these two photos the same person?</h1>
+      <p class="lede">TinyMobileFaceNet answers with a 213 KB model that uses only whole numbers. It runs here, on your device. Your photos are not uploaded.</p>
+
+      <div class="compare">
+        <div class="slot" id="slotA">
+          <canvas width="224" height="224" aria-label="First face, cropped"></canvas>
+          <div class="slot-text">
+            <h2>First photo</h2>
+            <p class="status" aria-live="polite">Pick any photo with a clear face.</p>
+            <div class="slot-buttons">
+              <label class="btn">Choose photo<input type="file" accept="image/*" /></label>
+              <button type="button" class="plain camera">Use camera</button>
+            </div>
+          </div>
+        </div>
+        <div class="slot" id="slotB">
+          <canvas width="224" height="224" aria-label="Second face, cropped"></canvas>
+          <div class="slot-text">
+            <h2>Second photo</h2>
+            <p class="status" aria-live="polite">Same person or someone else.</p>
+            <div class="slot-buttons">
+              <label class="btn">Choose photo<input type="file" accept="image/*" /></label>
+              <button type="button" class="plain camera">Use camera</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer" id="answer" aria-live="polite">
+        <p class="verdict" id="verdict">Loading the model…</p>
+        <p id="reason"></p>
+      </div>
+      <div class="scale" id="scale" hidden>
+        <div class="track"><i class="line"></i><i class="mark" id="mark"></i></div>
+        <div class="ends"><span>Different</span><span class="cut">0.242</span><span>Same</span></div>
+      </div>
+
+      <div class="bench">
+        <svg id="chart" viewBox="0 0 1024 200" preserveAspectRatio="none" role="img" aria-labelledby="legend"></svg>
+        <p id="legend" class="legend"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Straighten the face</h3><p>The page finds the eyes, nose and mouth. It turns and crops the photo so they always land in the same place, then shrinks it to 64 by 64 pixels.</p></li>
+        <li><h3>Run 18 layers</h3><p>Every step uses whole numbers from −127 to 127. A small chip can do this without the hardware needed for decimals.</p></li>
+        <li><h3>Compare 128 numbers</h3><p>Each face becomes 128 numbers. The score shows how closely two lists point the same way. Above 0.242, the answer is “same person”.</p></li>
+      </ol>
+    </section>
+
+    <section id="check">
+      <h2>Is this the real model?</h2>
+      <p class="after">Yes, and you can check. This page is a JavaScript copy of the Python model. The button runs one stored face through all 18 layers and compares each result with the saved Python output.</p>
+      <p class="check-row"><button type="button" id="verify">Run the check</button><span id="verifyResult" class="result" aria-live="polite"></span></p>
+    </section>
+
+    <section id="good">
+      <h2>How good is it?</h2>
+      <p class="after">On LFW, a public test of 6,000 photo pairs, it gets 97.43% right. That is 2 or 3 mistakes in every 100 pairs. The full-precision version gets 97.98%.</p>
+      <p class="after">Side views, dark photos and children’s faces have not been measured. Do not use it to unlock anything.</p>
+    </section>
+
+    <section id="part">
+      <h2>My part</h2>
+      <p class="after">AI wrote the code, including this page. I took techniques from research papers, such as pipelining and ways to cut computation, and had the AI use them.</p>
+      <p class="after">There is also a <a href="https://github.com/tuananh810-fake/TinyMobileFaceNet/tree/995580a/rtl">VHDL circuit</a> for this model. In simulation it gives the same 128 numbers. It has not been tested on a chip.</p>
+      <p class="after">Finding the eyes, nose and mouth is done by <a href="https://github.com/vladmandic/face-api">face-api</a>, an open source library. That part is not mine.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <h2>More of my work</h2>
+      <p class="links"><a href="../">Portfolio</a><a href="https://github.com/tuananh810-fake/TinyMobileFaceNet">Code and weights</a><a href="mailto:anh2006t@gmail.com">Email me</a></p>
+    </div>
+  </footer>
+
+  <dialog id="cam">
+    <video autoplay playsinline muted></video>
+    <p id="camNote" role="status"></p>
+    <div class="slot-buttons"><button type="button" id="snap">Take photo</button><button type="button" class="plain" id="camClose">Close</button></div>
+  </dialog>
+
+  <script src="./engine.js?v=1"></script>
+  <script src="./page.js?v=1"></script>
+</body>
+</html>
